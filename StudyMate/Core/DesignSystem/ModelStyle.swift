@@ -1,5 +1,9 @@
 import SwiftUI
 
+extension Course {
+    var color: Color { Color(hex: colorHex) ?? AppColor.primary }
+}
+
 extension Priority {
     var color: Color {
         switch self {
