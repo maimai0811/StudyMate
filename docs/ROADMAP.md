@@ -9,7 +9,7 @@ Bản thiết kế dùng để đối chiếu nằm ở [DESIGN.md](DESIGN.md) v
 | Bước | Tên | Màn hình đối chiếu | Ước lượng | Trạng thái |
 |---|---|---|---|---|
 | 0 | Khởi tạo dự án & Design System | Toàn bộ (khung) | 1 ngày | ✅ |
-| 1 | Tầng dữ liệu (SwiftData) | – | 1–2 ngày | ⏳ |
+| 1 | Tầng dữ liệu (SwiftData) | – | 1–2 ngày | ✅ |
 | 2 | Lịch học | 02, 03 | 3 ngày | ⏳ |
 | 3 | Bài tập & deadline | 04, 05 | 3 ngày | ⏳ |
 | 4 | Thông báo cục bộ | 03, 05 | 1–2 ngày | ⏳ |
@@ -61,28 +61,31 @@ Chi tiết: [steps/00-base-app.md](steps/00-base-app.md)
 
 ---
 
-## Bước 1 – Tầng dữ liệu (SwiftData)
+## Bước 1 – Tầng dữ liệu (SwiftData) ✅
 
 **Mục tiêu:** định nghĩa mô hình dữ liệu và cấu hình lưu trữ cho cả app.
 
-**Việc cần làm:**
-- Tạo `@Model`: `Course`, `ClassMeeting`, `Assignment`, `FocusSession` (xem [ARCHITECTURE.md](ARCHITECTURE.md#mô-hình-dữ-liệu)).
-- Enum `Priority`, `FocusKind` lưu dưới dạng raw value.
-- `ModelContainer` dùng chung, gắn vào `StudyMateApp` bằng `.modelContainer(...)`.
-- `PreviewData`: container in-memory có dữ liệu mẫu cho SwiftUI Preview.
-- Helper thời gian: chuyển “số phút từ 0h” ↔ `Date`, tên thứ trong tuần tiếng Việt.
+**Việc đã làm:**
+- `@Model`: `Course`, `ClassMeeting`, `Assignment`, `FocusSession` (xem [ARCHITECTURE.md](ARCHITECTURE.md#mô-hình-dữ-liệu)).
+- Kiểu giá trị `TimeOfDay`, `Weekday`, `Priority`, `FocusKind`; enum lưu dưới dạng raw value.
+- `AppModelContainer` dùng chung, gắn vào `StudyMateApp` bằng `.modelContainer(...)`.
+- `SampleData` (dữ liệu giống bản thiết kế) và `PreviewData` (container in-memory cho Preview).
+- Launch argument `-seedSampleData`, `-inMemoryStore`.
 
-**Kỹ năng:** SwiftData, quan hệ một-nhiều, delete rule, dữ liệu mẫu cho Preview.
+**Kỹ năng:** SwiftData, quan hệ một-nhiều, delete rule, `#Predicate`, dữ liệu mẫu cho Preview, test với thời gian cố định.
 
 **Tiêu chí hoàn thành:**
-- [ ] App build và chạy được với container thật.
-- [ ] Xóa một `Course` thì các `ClassMeeting` của nó bị xóa theo; `Assignment` vẫn còn nhưng mất liên kết.
-- [ ] Unit test với container in-memory: tạo, truy vấn, xóa dây chuyền.
+- [x] App build và chạy được với container thật.
+- [x] Xóa một `Course` thì các `ClassMeeting` của nó bị xóa theo; `Assignment` vẫn còn nhưng mất liên kết.
+- [x] Unit test với container in-memory: tạo, truy vấn, xóa dây chuyền.
 
-**Commit gợi ý:**
+**Commit:**
+- `feat(data): add time of day, weekday, priority and focus kind types`
 - `feat(data): add SwiftData models`
-- `feat(data): configure model container and preview data`
-- `test(data): cover model relationships and delete rules`
+- `feat(data): configure model container and sample data`
+- `test(data): cover value types, models and delete rules`
+
+Chi tiết: [steps/01-data-layer.md](steps/01-data-layer.md)
 
 ---
 

@@ -18,7 +18,7 @@
 | Tính năng | Trạng thái |
 |---|---|
 | Khung app, Design System, điều hướng 5 tab | ✅ Bước 0 |
-| Lưu dữ liệu bằng SwiftData | ⏳ Bước 1 |
+| Lưu dữ liệu bằng SwiftData | ✅ Bước 1 |
 | Thời khóa biểu (ngày / tuần) | ⏳ Bước 2 |
 | Bài tập & deadline: thêm, sửa, lọc, tìm kiếm | ⏳ Bước 3 |
 | Thông báo nhắc giờ học và deadline | ⏳ Bước 4 |
