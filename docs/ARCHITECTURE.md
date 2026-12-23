@@ -30,16 +30,17 @@ Mỗi Service có một `protocol` để ViewModel phụ thuộc vào protocol c
 StudyMate/
 ├── StudyMate.xcodeproj
 ├── StudyMate/
-│   ├── App/                    # Điểm khởi chạy, điều hướng gốc
+│   ├── App/                    # Điểm khởi chạy, điều hướng gốc, launch argument
 │   │   ├── StudyMateApp.swift
 │   │   ├── AppTab.swift
+│   │   ├── LaunchArguments.swift
 │   │   └── RootTabView.swift
 │   ├── Core/
-│   │   ├── DesignSystem/       # Màu, khoảng cách, bo góc
+│   │   ├── DesignSystem/       # Màu, khoảng cách, bo góc, màu của model
 │   │   ├── Components/         # View dùng lại ở nhiều tính năng
 │   │   ├── Extensions/
-│   │   ├── Models/             # @Model SwiftData           (Bước 1)
-│   │   ├── Persistence/        # ModelContainer, PreviewData (Bước 1)
+│   │   ├── Models/             # @Model SwiftData và kiểu giá trị
+│   │   ├── Persistence/        # AppModelContainer, SampleData, PreviewData
 │   │   └── Services/           # Notification, Quote...      (Bước 4, 8)
 │   ├── Features/
 │   │   ├── Today/
@@ -73,7 +74,7 @@ Project dùng **thư mục đồng bộ** của Xcode 16+ (*File System Synchron
 
 ## Mô hình dữ liệu
 
-Triển khai ở Bước 1.
+Đã triển khai ở Bước 1 (`Core/Models/`). Enum được lưu bằng raw value (`weekdayRaw`, `priorityRaw`, `kindRaw`) để dùng được trong `#Predicate`; code bên ngoài dùng computed property có kiểu (`weekday`, `priority`, `kind`).
 
 ```mermaid
 erDiagram
@@ -90,9 +91,10 @@ erDiagram
         String colorHex
         Bool remindBeforeClass
         Int reminderMinutes
+        Date createdAt
     }
     ClassMeeting {
-        Int weekday "1 = CN ... 7 = T7 (theo Calendar)"
+        Int weekdayRaw "1 = CN ... 7 = T7 (theo Calendar)"
         Int startMinute "số phút từ 0h"
         Int endMinute
     }
@@ -101,15 +103,16 @@ erDiagram
         String title
         String notes
         Date dueDate
-        Int priority "0 thấp, 1 trung bình, 2 cao"
+        Int priorityRaw "0 thấp, 1 trung bình, 2 cao"
         Bool isCompleted
         Date completedAt
         Int reminderMinutes "nil = không nhắc"
+        Date createdAt
     }
     FocusSession {
         Date startedAt
         Int durationSeconds
-        String kind "focus, shortBreak, longBreak"
+        String kindRaw "focus, shortBreak, longBreak"
     }
 ```
 
