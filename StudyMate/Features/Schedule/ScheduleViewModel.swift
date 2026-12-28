@@ -5,6 +5,8 @@ final class ScheduleViewModel {
     var mode: ScheduleMode = .day
     var selectedDate: Date
     var isPresentingNewCourse = false
+    var courseToEdit: Course?
+    var courseToDelete: Course?
 
     let calendar: Calendar
 

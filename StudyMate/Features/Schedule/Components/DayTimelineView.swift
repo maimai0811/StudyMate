@@ -6,7 +6,8 @@ struct DayTimelineView: View {
     let date: Date
     let now: Date
     let viewModel: ScheduleViewModel
-    var onSelect: ((ClassMeeting) -> Void)?
+    var onEdit: ((Course) -> Void)?
+    var onDelete: ((Course) -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -38,7 +39,11 @@ struct DayTimelineView: View {
                 .padding(.top, Spacing.sm)
             ClassCardView(meeting: meeting, status: status, badge: badge)
         }
-        .contentShape(Rectangle())
-        .onTapGesture { onSelect?(meeting) }
+        .contextMenu {
+            if let course = meeting.course {
+                Button("Sửa môn học", systemImage: "pencil") { onEdit?(course) }
+                Button("Xóa môn học", systemImage: "trash", role: .destructive) { onDelete?(course) }
+            }
+        }
     }
 }

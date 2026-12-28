@@ -7,6 +7,8 @@ struct WeekGridView: View {
     let viewModel: ScheduleViewModel
     let now: Date
     var onSelectDay: (Date) -> Void
+    var onEdit: ((Course) -> Void)?
+    var onDelete: ((Course) -> Void)?
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -74,5 +76,11 @@ struct WeekGridView: View {
                 .padding(.vertical, 6)
         }
         .opacity(status == .past ? 0.5 : 1)
+        .contextMenu {
+            if let course = meeting.course {
+                Button("Sửa môn học", systemImage: "pencil") { onEdit?(course) }
+                Button("Xóa môn học", systemImage: "trash", role: .destructive) { onDelete?(course) }
+            }
+        }
     }
 }

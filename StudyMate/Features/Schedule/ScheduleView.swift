@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 struct ScheduleView: View {
+    @Environment(\.modelContext) private var modelContext
     @Query(sort: \ClassMeeting.startMinute) private var meetings: [ClassMeeting]
     @Query private var courses: [Course]
     @State private var viewModel = ScheduleViewModel()
@@ -22,6 +23,29 @@ struct ScheduleView: View {
             }
             .sheet(isPresented: $viewModel.isPresentingNewCourse) {
                 CourseFormView()
+            }
+            .sheet(item: $viewModel.courseToEdit) { course in
+                CourseFormView(course: course)
+            }
+            .confirmationDialog(
+                "Xóa môn học?",
+                isPresented: Binding(
+                    get: { viewModel.courseToDelete != nil },
+                    set: { if !$0 { viewModel.courseToDelete = nil } }
+                ),
+                titleVisibility: .visible
+            ) {
+                Button("Xóa", role: .destructive) {
+                    if let course = viewModel.courseToDelete {
+                        modelContext.delete(course)
+                    }
+                    viewModel.courseToDelete = nil
+                }
+                Button("Hủy", role: .cancel) {
+                    viewModel.courseToDelete = nil
+                }
+            } message: {
+                Text("Các buổi học của môn sẽ bị xóa. Bài tập và phiên học vẫn được giữ lại.")
             }
         }
     }
@@ -71,7 +95,9 @@ struct ScheduleView: View {
                                 meetings: dayMeetings,
                                 date: viewModel.selectedDate,
                                 now: now,
-                                viewModel: viewModel
+                                viewModel: viewModel,
+                                onEdit: { viewModel.courseToEdit = $0 },
+                                onDelete: { viewModel.courseToDelete = $0 }
                             )
                         }
                     } else {
@@ -83,7 +109,9 @@ struct ScheduleView: View {
                             onSelectDay: { date in
                                 viewModel.select(date)
                                 viewModel.mode = .day
-                            }
+                            },
+                            onEdit: { viewModel.courseToEdit = $0 },
+                            onDelete: { viewModel.courseToDelete = $0 }
                         )
                     }
                 }
