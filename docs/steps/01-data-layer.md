@@ -97,4 +97,4 @@ Mỗi test tự tạo một container in-memory riêng nên chạy song song kh�
 
 ## Bước tiếp theo
 
-[Bước 2 – Lịch học](../ROADMAP.md#bước-2--lịch-học)
+[Bước 2 – Lịch học](02-schedule.md)

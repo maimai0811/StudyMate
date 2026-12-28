@@ -38,7 +38,7 @@ StudyMate/
 │   ├── Core/
 │   │   ├── DesignSystem/       # Màu, khoảng cách, bo góc, màu của model
 │   │   ├── Components/         # View dùng lại ở nhiều tính năng
-│   │   ├── Extensions/
+│   │   ├── Extensions/         # Color+Hex, Calendar+Week
 │   │   ├── Models/             # @Model SwiftData và kiểu giá trị
 │   │   ├── Persistence/        # AppModelContainer, SampleData, PreviewData
 │   │   └── Services/           # Notification, Quote...      (Bước 4, 8)
@@ -62,12 +62,19 @@ Mỗi thư mục trong `Features/` chứa View và ViewModel của tính năng �
 Features/Schedule/
 ├── ScheduleView.swift
 ├── ScheduleViewModel.swift
+├── ScheduleMode.swift
 ├── Components/
 │   ├── WeekStripView.swift
-│   └── ClassCardView.swift
+│   ├── ClassCardView.swift
+│   ├── NowLineView.swift
+│   ├── DayTimelineView.swift
+│   └── WeekGridView.swift
 └── CourseForm/
     ├── CourseFormView.swift
-    └── CourseFormViewModel.swift
+    ├── CourseFormViewModel.swift
+    ├── MeetingDraft.swift
+    ├── MeetingEditorRow.swift
+    └── CourseColorPicker.swift
 ```
 
 Project dùng **thư mục đồng bộ** của Xcode 16+ (*File System Synchronized Groups*): thêm file vào đúng thư mục trên ổ đĩa là Xcode tự nhận, không cần kéo thả vào project.

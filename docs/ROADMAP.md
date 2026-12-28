@@ -10,7 +10,7 @@ Bản thiết kế dùng để đối chiếu nằm ở [DESIGN.md](DESIGN.md) v
 |---|---|---|---|---|
 | 0 | Khởi tạo dự án & Design System | Toàn bộ (khung) | 1 ngày | ✅ |
 | 1 | Tầng dữ liệu (SwiftData) | – | 1–2 ngày | ✅ |
-| 2 | Lịch học | 02, 03 | 3 ngày | ⏳ |
+| 2 | Lịch học | 02, 03 | 3 ngày | ✅ |
 | 3 | Bài tập & deadline | 04, 05 | 3 ngày | ⏳ |
 | 4 | Thông báo cục bộ | 03, 05 | 1–2 ngày | ⏳ |
 | 5 | Pomodoro | 06 | 3 ngày | ⏳ |
@@ -89,32 +89,34 @@ Chi tiết: [steps/01-data-layer.md](steps/01-data-layer.md)
 
 ---
 
-## Bước 2 – Lịch học
+## Bước 2 – Lịch học ✅
 
 **Thiết kế:** màn 02 (Lịch học), 03 (Thêm môn học).
 
-**Việc cần làm:**
-- `ScheduleViewModel`: ngày đang chọn, danh sách buổi học của ngày đó đã sắp xếp, môn “tiếp theo”, vị trí vạch “bây giờ”.
-- Thanh chọn ngày trong tuần (`WeekStripView`), có chấm báo ngày có lịch.
-- Danh sách buổi học dạng timeline (`ClassCardView`); buổi đã qua làm mờ.
-- Segmented “Ngày / Tuần”. Chế độ Tuần: lưới 7 cột, có thể làm sau cùng.
-- Sheet `CourseFormView` để thêm/sửa: thông tin, chọn màu, danh sách buổi học, nhắc nhở (toggle chưa cần hoạt động).
-- Vuốt hoặc menu ngữ cảnh để sửa/xóa; hộp thoại xác nhận khi xóa.
-- Trạng thái rỗng khi chưa có môn học.
+**Việc đã làm:**
+- `ScheduleViewModel`: ngày đang chọn, lọc/sắp xếp buổi học, môn tiếp theo, vạch “bây giờ”.
+- `WeekStripView` với chấm báo ngày có lịch; vuốt ngang để đổi tuần.
+- Timeline ngày (`ClassCardView`, `NowLineView`); buổi đã qua làm mờ.
+- Chế độ Tuần: lưới 7 cột (`WeekGridView`).
+- Sheet `CourseFormView` thêm/sửa: thông tin, chọn màu, buổi học, nhắc nhở (chỉ lưu cấu hình).
+- Menu ngữ cảnh Sửa / Xóa; hộp thoại xác nhận khi xóa.
+- Trạng thái rỗng khi chưa có môn học hoặc ngày không có lịch.
 
-**Kỹ năng:** `@Query`, form và validation, sheet, `@Bindable`, tách component.
+**Kỹ năng:** `@Query`, form và validation, sheet, bản nháp trên form, tách component.
 
 **Tiêu chí hoàn thành:**
-- [ ] Thêm, sửa, xóa môn học; dữ liệu còn sau khi tắt mở app.
-- [ ] Không lưu được nếu tên trống hoặc giờ kết thúc ≤ giờ bắt đầu.
-- [ ] Giao diện khớp màn 02 và 03, cả light lẫn dark mode.
-- [ ] Unit test cho ViewModel: lọc theo ngày, sắp xếp, tìm môn tiếp theo.
+- [x] Thêm, sửa, xóa môn học; dữ liệu còn sau khi tắt mở app.
+- [x] Không lưu được nếu tên trống hoặc giờ kết thúc ≤ giờ bắt đầu.
+- [x] Giao diện khớp màn 02 và 03, cả light lẫn dark mode.
+- [x] Unit test cho ViewModel: lọc theo ngày, sắp xếp, tìm môn tiếp theo.
 
-**Commit gợi ý:**
+**Commit:**
 - `feat(schedule): add week strip and daily timeline`
 - `feat(schedule): add course form with validation`
 - `feat(schedule): support edit and delete course`
 - `test(schedule): cover schedule view model`
+
+Chi tiết: [steps/02-schedule.md](steps/02-schedule.md)
 
 ---
 
