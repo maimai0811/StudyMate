@@ -7,6 +7,7 @@ enum TestSupport {
     static let calendar: Calendar = {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "Asia/Ho_Chi_Minh") ?? .gmt
+        calendar.firstWeekday = Weekday.monday.rawValue
         return calendar
     }()
 
