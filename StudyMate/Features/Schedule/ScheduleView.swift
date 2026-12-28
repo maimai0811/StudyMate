@@ -20,6 +20,9 @@ struct ScheduleView: View {
                     }
                 }
             }
+            .sheet(isPresented: $viewModel.isPresentingNewCourse) {
+                CourseFormView()
+            }
         }
     }
 
