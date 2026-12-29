@@ -91,4 +91,4 @@ Nhấn giữ thẻ buổi học (chế độ Ngày hoặc Tuần) mở menu **S�
 
 ## Bước tiếp theo
 
-[Bước 3 – Bài tập & deadline](../ROADMAP.md#bước-3--bài-tập--deadline)
+[Bước 3 – Bài tập & deadline](03-assignments.md)

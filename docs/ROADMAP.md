@@ -11,7 +11,7 @@ Bản thiết kế dùng để đối chiếu nằm ở [DESIGN.md](DESIGN.md) v
 | 0 | Khởi tạo dự án & Design System | Toàn bộ (khung) | 1 ngày | ✅ |
 | 1 | Tầng dữ liệu (SwiftData) | – | 1–2 ngày | ✅ |
 | 2 | Lịch học | 02, 03 | 3 ngày | ✅ |
-| 3 | Bài tập & deadline | 04, 05 | 3 ngày | ⏳ |
+| 3 | Bài tập & deadline | 04, 05 | 3 ngày | ✅ |
 | 4 | Thông báo cục bộ | 03, 05 | 1–2 ngày | ⏳ |
 | 5 | Pomodoro | 06 | 3 ngày | ⏳ |
 | 6 | Tổng quan “Hôm nay” | 01 | 2 ngày | ⏳ |
@@ -120,11 +120,11 @@ Chi tiết: [steps/02-schedule.md](steps/02-schedule.md)
 
 ---
 
-## Bước 3 – Bài tập & deadline
+## Bước 3 – Bài tập & deadline ✅
 
 **Thiết kế:** màn 04 (Bài tập), 05 (Thêm bài tập).
 
-**Việc cần làm:**
+**Việc đã làm:**
 - `AssignmentsViewModel`: bộ lọc (Tất cả / Sắp tới / Quá hạn / Hoàn thành), tìm kiếm, nhóm theo hạn (Quá hạn, Hôm nay, Ngày mai, Tuần này, Sau đó).
 - `AssignmentRowView`: vòng tròn tick theo màu ưu tiên, chip môn học, hạn nộp, cờ ưu tiên.
 - `.searchable`, swipe action “Xong” / “Xóa”, hiệu ứng khi tick hoàn thành.
@@ -133,16 +133,20 @@ Chi tiết: [steps/02-schedule.md](steps/02-schedule.md)
 **Kỹ năng:** lọc và nhóm dữ liệu, `searchable`, `swipeActions`, xử lý ngày giờ bằng `Calendar`.
 
 **Tiêu chí hoàn thành:**
-- [ ] CRUD đầy đủ, tick hoàn thành và bỏ tick.
-- [ ] Bộ lọc và tìm kiếm cho kết quả đúng; badge đếm số bài quá hạn.
-- [ ] Giao diện khớp màn 04 và 05.
-- [ ] Unit test: nhóm theo ngày (kể cả ranh giới nửa đêm), lọc, tìm kiếm.
+- [x] CRUD đầy đủ, tick hoàn thành và bỏ tick.
+- [x] Bộ lọc và tìm kiếm cho kết quả đúng; badge đếm số bài quá hạn.
+- [x] Giao diện khớp màn 04 và 05.
+- [x] Unit test: nhóm theo ngày (kể cả ranh giới nửa đêm), lọc, tìm kiếm.
 
-**Commit gợi ý:**
+**Commit:**
 - `feat(assignments): add assignment list grouped by due date`
 - `feat(assignments): add filters and search`
 - `feat(assignments): add assignment form`
 - `test(assignments): cover grouping and filtering logic`
+- `fix(assignments): keep due date on a single row`
+- `fix(data): save user changes immediately`
+
+Chi tiết: [steps/03-assignments.md](steps/03-assignments.md)
 
 ---
 

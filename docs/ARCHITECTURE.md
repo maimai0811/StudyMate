@@ -38,7 +38,7 @@ StudyMate/
 │   ├── Core/
 │   │   ├── DesignSystem/       # Màu, khoảng cách, bo góc, màu của model
 │   │   ├── Components/         # View dùng lại ở nhiều tính năng
-│   │   ├── Extensions/         # Color+Hex, Calendar+Week
+│   │   ├── Extensions/         # Color+Hex, Calendar+Week, String+Search, ModelContext+Save
 │   │   ├── Models/             # @Model SwiftData và kiểu giá trị
 │   │   ├── Persistence/        # AppModelContainer, SampleData, PreviewData
 │   │   └── Services/           # Notification, Quote...      (Bước 4, 8)
@@ -127,6 +127,7 @@ erDiagram
 - `ClassMeeting` lưu **thứ + số phút từ 0h** thay vì `Date`, vì buổi học lặp lại hằng tuần, không gắn với một ngày cụ thể.
 - Màu môn học lưu dạng **hex** để dữ liệu không phụ thuộc vào enum trong code.
 - Xóa môn học thì **xóa luôn buổi học** (cascade), nhưng **giữ lại bài tập và phiên học** (nullify) để thống kê không bị mất.
+- Sau mỗi thao tác của người dùng, gọi `modelContext.saveChanges()` để **ghi ngay**, không chờ autosave (xem [Bước 3](steps/03-assignments.md#khó-khăn-mất-dữ-liệu-sau-khi-lưu)).
 
 ## Quản lý state
 
