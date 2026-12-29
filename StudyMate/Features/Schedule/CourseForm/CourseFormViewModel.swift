@@ -85,5 +85,6 @@ final class CourseFormViewModel {
         target.meetings = meetings.map {
             ClassMeeting(weekday: $0.weekday, start: $0.start, end: $0.end)
         }
+        context.saveChanges()
     }
 }

@@ -95,6 +95,7 @@ struct AssignmentsView: View {
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button("Xóa", systemImage: "trash", role: .destructive) {
                 withAnimation { modelContext.delete(assignment) }
+                modelContext.saveChanges()
             }
             Button(assignment.isCompleted ? "Chưa xong" : "Xong", systemImage: assignment.isCompleted ? "arrow.uturn.backward" : "checkmark") {
                 toggle(assignment)
@@ -105,6 +106,7 @@ struct AssignmentsView: View {
 
     private func toggle(_ assignment: Assignment) {
         withAnimation { assignment.setCompleted(!assignment.isCompleted) }
+        modelContext.saveChanges()
     }
 }
 

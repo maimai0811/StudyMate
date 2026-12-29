@@ -35,7 +35,7 @@ struct AssignmentFormViewModelTests {
         viewModel.course = course
         viewModel.priority = .high
         viewModel.save(into: container.mainContext)
-        try container.mainContext.save()
+        #expect(!container.mainContext.hasChanges, "Bấm Lưu phải ghi ngay, không chờ autosave")
 
         let saved = try #require(try container.mainContext.fetch(FetchDescriptor<Assignment>()).first)
         #expect(saved.title == "Báo cáo Lab 3")

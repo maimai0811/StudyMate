@@ -38,6 +38,7 @@ struct ScheduleView: View {
                 Button("Xóa", role: .destructive) {
                     if let course = viewModel.courseToDelete {
                         modelContext.delete(course)
+                        modelContext.saveChanges()
                     }
                     viewModel.courseToDelete = nil
                 }

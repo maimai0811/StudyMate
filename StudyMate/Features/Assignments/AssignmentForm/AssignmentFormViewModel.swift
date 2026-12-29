@@ -64,5 +64,6 @@ final class AssignmentFormViewModel {
         target.dueDate = dueDate
         target.priority = priority
         target.reminderMinutes = hasReminder ? reminderMinutes : nil
+        context.saveChanges()
     }
 }
