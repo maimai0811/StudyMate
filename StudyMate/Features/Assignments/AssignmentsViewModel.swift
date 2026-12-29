@@ -2,10 +2,30 @@ import Foundation
 
 @Observable
 final class AssignmentsViewModel {
+    var filter: AssignmentFilter = .all
+    var searchText = ""
+
     let calendar: Calendar
 
     init(calendar: Calendar = .studyMate) {
         self.calendar = calendar
+    }
+
+    /// Các nhóm hiển thị trên màn hình sau khi áp dụng bộ lọc và từ khóa tìm kiếm.
+    func visibleSections(from assignments: [Assignment], now: Date) -> [AssignmentSection] {
+        let matching = assignments.filter { filter.includes($0, now: now) && matchesSearch($0) }
+        return sections(from: matching, now: now)
+    }
+
+    func overdueCount(in assignments: [Assignment], now: Date) -> Int {
+        assignments.count { $0.isOverdue(now: now) }
+    }
+
+    private func matchesSearch(_ assignment: Assignment) -> Bool {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).searchNormalized
+        guard !query.isEmpty else { return true }
+        return [assignment.title, assignment.notes, assignment.course?.name ?? ""]
+            .contains { $0.searchNormalized.contains(query) }
     }
 
     func group(for assignment: Assignment, now: Date) -> AssignmentGroup {

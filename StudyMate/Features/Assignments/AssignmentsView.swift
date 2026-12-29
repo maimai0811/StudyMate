@@ -30,8 +30,28 @@ struct AssignmentsView: View {
     }
 
     private func assignmentList(now: Date) -> some View {
-        List {
-            ForEach(viewModel.sections(from: assignments, now: now)) { section in
+        let sections = viewModel.visibleSections(from: assignments, now: now)
+
+        return List {
+            Section {
+                AssignmentFilterBar(
+                    selection: $viewModel.filter,
+                    overdueCount: viewModel.overdueCount(in: assignments, now: now)
+                )
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+            }
+
+            if sections.isEmpty {
+                EmptyStateView(
+                    title: "Không có bài tập nào",
+                    systemImage: "magnifyingglass",
+                    message: "Thử đổi bộ lọc hoặc từ khóa tìm kiếm."
+                )
+                .listRowBackground(Color.clear)
+            }
+
+            ForEach(sections) { section in
                 Section {
                     ForEach(section.assignments) { assignment in
                         row(assignment, now: now)
@@ -43,6 +63,8 @@ struct AssignmentsView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .listSectionSpacing(.compact)
+        .searchable(text: $viewModel.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Tìm bài tập")
     }
 
     private func row(_ assignment: Assignment, now: Date) -> some View {
