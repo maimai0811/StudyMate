@@ -13,6 +13,19 @@ struct AssignmentsView: View {
             }
             .background(AppColor.background)
             .navigationTitle("Bài tập")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Thêm bài tập", systemImage: "plus") {
+                        viewModel.isPresentingNewAssignment = true
+                    }
+                }
+            }
+            .sheet(isPresented: $viewModel.isPresentingNewAssignment) {
+                AssignmentFormView()
+            }
+            .sheet(item: $viewModel.assignmentToEdit) { assignment in
+                AssignmentFormView(assignment: assignment)
+            }
         }
     }
 
@@ -22,7 +35,9 @@ struct AssignmentsView: View {
             EmptyStateView(
                 title: "Chưa có bài tập",
                 systemImage: "checklist",
-                message: "Thêm bài tập đầu tiên để theo dõi deadline."
+                message: "Thêm bài tập đầu tiên để theo dõi deadline.",
+                actionTitle: "Thêm bài tập",
+                action: { viewModel.isPresentingNewAssignment = true }
             )
         } else {
             assignmentList(now: now)
@@ -74,6 +89,8 @@ struct AssignmentsView: View {
             isOverdue: assignment.isOverdue(now: now),
             onToggle: { toggle(assignment) }
         )
+        .onTapGesture { viewModel.assignmentToEdit = assignment }
+        .accessibilityAction(named: "Sửa bài tập") { viewModel.assignmentToEdit = assignment }
         // Tắt vuốt hết cỡ để không xóa nhầm.
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button("Xóa", systemImage: "trash", role: .destructive) {

@@ -4,6 +4,8 @@ import Foundation
 final class AssignmentsViewModel {
     var filter: AssignmentFilter = .all
     var searchText = ""
+    var isPresentingNewAssignment = false
+    var assignmentToEdit: Assignment?
 
     let calendar: Calendar
 
