@@ -23,8 +23,12 @@ struct AssignmentFormView: View {
 
                 Section("Chi tiết") {
                     coursePicker
-                    DatePicker(selection: $viewModel.dueDate) {
+                    // Tách ngày và giờ: ngày tiếng Việt dài, để chung một hàng sẽ bị xuống dòng.
+                    DatePicker(selection: $viewModel.dueDate, displayedComponents: .date) {
                         Label("Hạn nộp", systemImage: "calendar")
+                    }
+                    DatePicker(selection: $viewModel.dueDate, displayedComponents: .hourAndMinute) {
+                        Label("Giờ nộp", systemImage: "clock")
                     }
                 }
 
