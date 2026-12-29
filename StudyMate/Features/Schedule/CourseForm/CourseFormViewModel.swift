@@ -24,7 +24,7 @@ final class CourseFormViewModel {
         teacher = course.teacher
         room = course.room
         colorHex = course.colorHex
-        meetings = course.sortedMeetings.map(MeetingDraft.init)
+        meetings = course.sortedMeetings.map { MeetingDraft(meeting: $0) }
         if meetings.isEmpty { meetings = [MeetingDraft()] }
         remindBeforeClass = course.remindBeforeClass
         reminderMinutes = course.reminderMinutes
